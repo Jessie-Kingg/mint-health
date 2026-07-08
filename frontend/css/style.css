@@ -1,0 +1,2292 @@
+/* ========== 全局样式 ========== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* 主题色 */
+  --primary-color: #f7f7f7;
+  --primary-dark: #ffffff;
+  --primary-light: #f6f6f6;
+
+  /* 辅助色 */
+  --secondary-color: #dabac7;
+  --accent-color: #ed98ba;
+
+  /* 中性色 */
+  --text-primary: #1f2937;
+  --text-secondary: #020202;
+  --text-light: #103e8e;
+
+  /* 背景色 */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f9fafb;
+  --bg-card: #ffffff;
+
+  /* 边框 */
+  --border-color: #fdfdfd;
+  --border-radius: 12px;
+  --border-radius-lg: 16px;
+
+  /* 阴影 */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+
+  /* 渐变 */
+  --gradient-primary: linear-gradient(135deg, #000000 0%, #000000 100%);
+  --gradient-secondary: linear-gradient(135deg, #dabac7 0%, #ed98ba 100%);
+  --gradient-bg: linear-gradient(135deg, #dabac7 0%, #ed98ba 100%);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+/* ========== 登录/注册页面样式 ========== */
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--gradient-bg);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 背景装饰 */
+.background-decoration {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  animation: float 20s infinite ease-in-out;
+}
+
+.circle-1 {
+  width: 300px;
+  height: 300px;
+  top: -100px;
+  left: -100px;
+  animation-delay: 0s;
+}
+
+.circle-2 {
+  width: 200px;
+  height: 200px;
+  bottom: -50px;
+  right: -50px;
+  animation-delay: 5s;
+}
+
+.circle-3 {
+  width: 150px;
+  height: 150px;
+  top: 50%;
+  right: 10%;
+  animation-delay: 10s;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  25% {
+    transform: translateY(-50px) rotate(5deg);
+  }
+
+  50% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  75% {
+    transform: translateY(50px) rotate(-5deg);
+  }
+}
+
+/* 认证卡片 */
+.auth-card {
+  background: var(--bg-card);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-xl);
+  padding: 48px;
+  width: 100%;
+  max-width: 450px;
+  position: relative;
+  z-index: 1;
+  backdrop-filter: blur(10px);
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.logo {
+  font-size: 64px;
+  margin-bottom: 16px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.auth-header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 16px;
+}
+
+/* 表单样式 */
+.auth-form {
+  display: none;
+}
+
+.auth-form.active {
+  display: block;
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-form h2 {
+  font-size: 24px;
+  margin-bottom: 24px;
+  color: var(--text-primary);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius);
+  font-size: 16px;
+  transition: all 0.3s ease;
+  background: var(--bg-primary);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #bde4f4;
+  box-shadow: 0 0 0 3px rgba(189, 228, 244, 0.3);
+}
+
+/* 按钮样式 */
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.btn-primary {
+  background: var(--gradient-primary);
+  color: white;
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--text-primary);
+  border: 2px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-secondary);
+  border-color: var(--primary-color);
+}
+
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 14px;
+  width: auto;
+}
+
+/* 消息样式 */
+.error-message,
+.success-message {
+  padding: 12px;
+  border-radius: var(--border-radius);
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.error-message {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.success-message {
+  background: #d1fae5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.error-message:empty,
+.success-message:empty {
+  display: none;
+}
+
+.switch-form {
+  text-align: center;
+  margin-top: 24px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.switch-form a {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.switch-form a:hover {
+  text-decoration: underline;
+}
+
+/* ========== 应用页面样式 ========== */
+
+.app-page {
+  background: var(--bg-secondary);
+  min-height: 100vh;
+}
+
+/* 导航栏 */
+.navbar {
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-left .logo {
+  font-size: 32px;
+}
+
+.nav-left h1 {
+  font-size: 24px;
+  font-weight: 700;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.user-name {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* Tab 导航栏 */
+.tab-navigation {
+  background: var(--bg-card);
+  border-bottom: 2px solid var(--border-color);
+  position: sticky;
+  top: 64px;
+  z-index: 99;
+}
+
+.tab-nav-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  gap: 8px;
+}
+
+.tab-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 24px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 15px;
+  border-bottom: 3px solid transparent;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.tab-link:hover {
+  color: #f374b1;
+  background: rgba(243, 116, 177, 0.06);
+}
+
+.tab-link.active {
+  color: #ffffff;
+  background: #f374b1;
+  border-bottom-color: #e25d8f;
+}
+
+.tab-icon {
+  font-size: 20px;
+}
+
+.tab-text {
+  font-weight: 600;
+}
+
+/* 应用容器 */
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+/* 统计卡片 */
+.stats-card {
+  background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+  color: var(--text-primary);
+  border-radius: var(--border-radius-lg);
+  padding: 32px;
+  text-align: center;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-lg);
+}
+
+.stats-card h2 {
+  font-size: 18px;
+  font-weight: 500;
+  color: #000000;
+  margin-bottom: 16px;
+}
+
+.calorie-display {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.calorie-number {
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1;
+  color: #000000;
+}
+
+.calorie-unit {
+  font-size: 24px;
+  color: #000000;
+}
+
+.date-display {
+  color: #000000;
+  font-size: 14px;
+  margin-top: 16px;
+}
+
+/* 运动卡片样式变体 */
+.stats-card-exercise {
+  background: linear-gradient(135deg, #b7d6e2 0%, #64c8ec 100%);
+}
+
+/* 表单提示 */
+.form-hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+/* 目标设置区域 */
+.goal-section {
+  margin: 20px 0 16px 0;
+}
+
+.goal-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 16px;
+  opacity: 0.95;
+}
+
+.goal-label {
+  font-weight: 500;
+}
+
+.goal-value {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.goal-unit {
+  opacity: 0.9;
+}
+
+.btn-edit-goal {
+  background: rgba(248, 248, 248, 0.2);
+  border: none;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-left: 8px;
+}
+
+.btn-edit-goal:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+.goal-editor {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.goal-editor input {
+  width: 120px;
+  padding: 8px 12px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text-primary);
+}
+
+.goal-editor input:focus {
+  outline: none;
+  border-color: white;
+  background: white;
+}
+
+.btn-save-goal,
+.btn-cancel-goal {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-save-goal {
+  background: white;
+  color: var(--text-primary);
+}
+
+.btn-save-goal:hover {
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateY(-1px);
+}
+
+.btn-cancel-goal {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.btn-cancel-goal:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* 进度条区域 */
+.progress-section {
+  margin-top: 20px;
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 6px;
+  transition: all 0.5s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.progress-bar.on-track {
+  background: linear-gradient(90deg, #34d399 0%, #10b981 100%);
+}
+
+.progress-bar.over-goal {
+  background: linear-gradient(90deg, #fca5a5 0%, #ef4444 100%);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.progress-text {
+  font-weight: 500;
+}
+
+.progress-percent {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* ========== 圆形进度环样式 ========== */
+
+/* 圆环容器 */
+.circular-progress-container {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  margin: 30px auto;
+}
+
+/* SVG圆环 */
+.progress-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+/* 圆环底色轨道 */
+.progress-ring-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 12;
+}
+
+/* 圆环填充进度 */
+.progress-ring-fill {
+  fill: none;
+  stroke: #78cede;
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-dasharray: 534.07;
+  stroke-dashoffset: 534.07;
+  transition: stroke-dashoffset 0.6s ease, stroke 0.3s ease;
+}
+
+/* 超标状态 - 红色 */
+.progress-ring-fill.over-goal {
+  stroke: #ef4444;
+}
+
+/* 中心内容容器 */
+.progress-ring-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 180px;
+}
+
+/* 中心卡路里显示 */
+.calorie-display-center {
+  margin-bottom: 8px;
+}
+
+.calorie-number-center {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1;
+  color: #000000;
+}
+
+.calorie-unit-center {
+  font-size: 18px;
+  color: #000000;
+  margin-left: 4px;
+}
+
+/* 中心目标显示 */
+.goal-display-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 13px;
+  color: #000000;
+}
+
+.goal-label-center {
+  font-weight: 400;
+}
+
+.goal-value-center {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.goal-unit-center {
+  font-weight: 400;
+}
+
+.btn-edit-goal-center {
+  background: rgba(0, 0, 0, 0.08);
+  border: none;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-left: 4px;
+  color: #000000;
+}
+
+.btn-edit-goal-center:hover {
+  background: rgba(0, 0, 0, 0.15);
+  transform: scale(1.1);
+}
+
+/* 中心目标编辑器 */
+.goal-editor-center {
+  margin-top: 12px;
+}
+
+.goal-editor-center input {
+  width: 100px;
+  padding: 6px 10px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.goal-editor-center input:focus {
+  outline: none;
+  border-color: white;
+  background: white;
+}
+
+.goal-editor-buttons {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.btn-save-goal-small,
+.btn-cancel-goal-small {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-save-goal-small {
+  background: white;
+  color: var(--text-primary);
+}
+
+.btn-save-goal-small:hover {
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateY(-1px);
+}
+
+.btn-cancel-goal-small {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.btn-cancel-goal-small:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* 底部进度信息 */
+.progress-info-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding: 0 20px;
+  color: #000000;
+}
+
+.progress-info-bottom .progress-text {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.progress-info-bottom .progress-percent {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* 运动页面专用进度环样式 */
+.progress-ring-fill-exercise {
+  fill: none;
+  stroke: #bde4f4;
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-dasharray: 534.07;
+  stroke-dashoffset: 534.07;
+  transition: stroke-dashoffset 0.6s ease;
+}
+
+
+/* ========== 拍照识别样式 ========== */
+
+.photo-recognition-section {
+  margin: 24px 0;
+  padding: 20px;
+  background: var(--bg-secondary);
+  border-radius: var(--border-radius-md);
+  border: 2px dashed var(--border-color);
+  text-align: center;
+}
+
+.photo-btn-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+/* 拍照主按钮 */
+.btn-camera-main {
+  width: 72px;
+  height: 72px;
+  background: linear-gradient(135deg, rgba(243, 116, 177, 0.12), rgba(243, 116, 177, 0.06));
+  color: #f374b1;
+  font-size: 34px;
+  padding: 0;
+  border: 2px solid var(--primary-color);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 12px rgba(243, 116, 177, 0.15);
+}
+
+.btn-camera-main:hover {
+  background: var(--primary-color);
+  transform: scale(1.08);
+  box-shadow: 0 6px 24px rgba(243, 116, 177, 0.35);
+}
+
+.btn-camera-main:active {
+  transform: scale(0.94);
+}
+
+.photo-hint-centered {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+  font-weight: 500;
+}
+
+/* ====== Action Sheet（底部弹出选择面板） ====== */
+
+.photosheet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  transition: background 0.25s ease;
+}
+
+.photosheet-overlay.photosheet-show {
+  background: rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+}
+
+/* 面板 */
+.photosheet-panel {
+  width: 100%;
+  max-width: 480px;
+  background: #ffffff;
+  border-radius: 20px 20px 0 0;
+  padding: 16px 20px calc(16px + env(safe-area-inset-bottom));
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.12);
+}
+
+.photosheet-show .photosheet-panel {
+  transform: translateY(0);
+}
+
+/* 拖拽手柄 */
+.photosheet-handle {
+  width: 36px;
+  height: 4px;
+  background: #d1d5db;
+  border-radius: 2px;
+  margin: 0 auto 18px;
+}
+
+/* 选项按钮 */
+.photosheet-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 16px 16px;
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 14px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  color: #1f2937;
+  transition: all 0.2s ease;
+  margin-bottom: 10px;
+}
+
+.photosheet-option:active {
+  background: rgba(243, 116, 177, 0.1);
+  border-color: var(--primary-color);
+  transform: scale(0.98);
+}
+
+.photosheet-icon {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.photosheet-text {
+  flex: 1;
+  text-align: left;
+}
+
+/* 取消按钮 */
+.photosheet-cancel {
+  width: 100%;
+  padding: 14px;
+  margin-top: 6px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  color: #6b7280;
+  transition: all 0.2s ease;
+}
+
+.photosheet-cancel:active {
+  background: #f3f4f6;
+}
+
+/* ActionSheet 标题 */
+.photosheet-title {
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 0 18px;
+}
+
+/* ====== 餐次选择面板 ====== */
+
+.mealtype-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.mealtype-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 12px;
+  background: #f8f9fa;
+  border: 2px solid #e9ecef;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.mealtype-option:active {
+  transform: scale(0.97);
+}
+
+.mealtype-option--active,
+.mealtype-option:hover {
+  border-color: var(--primary-color);
+  background: rgba(243, 116, 177, 0.06);
+}
+
+.mealtype-icon {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.mealtype-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.mealtype-time {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+/* 餐次选择结果标签（anim） */
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.8); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.result-meal-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 20px;
+  background: rgba(34, 197, 94, 0.12);
+  color: #16a34a;
+  margin-left: 8px;
+  animation: fadeInScale 0.3s ease;
+}
+
+/* ====== 今日餐次分隔线（历史页面） ====== */
+
+.meal-section-divider {
+  margin-bottom: 14px;
+}
+
+.meal-section-divider:last-child {
+  margin-bottom: 4px;
+}
+
+.meal-section-divider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  border-bottom: 1px dashed #e9ecef;
+}
+
+.meal-section-divider-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.meal-section-divider-cal {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* 图片预览容器 */
+.photo-preview-container {
+  margin-top: 16px;
+}
+
+.photo-preview-wrapper {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.photo-preview-image {
+  max-width: 100%;
+  max-height: 300px;
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-md);
+  display: block;
+}
+
+.photo-remove-btn {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ef4444;
+  color: white;
+  border: 2px solid white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.photo-remove-btn:hover {
+  background: #dc2626;
+  transform: scale(1.1);
+}
+
+/* 加载动画 */
+.photo-loading {
+  text-align: center;
+  padding: 20px;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 12px;
+  border: 4px solid var(--bg-secondary);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-text {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin: 0;
+}
+
+/* 识别结果 */
+.recognition-result {
+  margin-top: 16px;
+  padding: 16px;
+  background: white;
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--border-color);
+}
+
+/* 结果头部行：名称 + 类别标签 */
+.result-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.result-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.result-value {
+  font-size: 16px;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* 类别标签 */
+.result-category-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+}
+
+/* 详情行：热量 + 置信度 并排 */
+.result-detail-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.result-detail-item {
+  flex: 1;
+  background: var(--bg-secondary);
+  border-radius: 10px;
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.result-detail-label {
+  display: block;
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.result-detail-value {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* 添加食物卡片 */
+.add-food-card {
+  background: var(--bg-card);
+  border-radius: var(--border-radius-lg);
+  padding: 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-md);
+}
+
+.add-food-card h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  color: var(--text-primary);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/* 食物列表卡片 */
+.food-list-card {
+  background: var(--bg-card);
+  border-radius: var(--border-radius-lg);
+  padding: 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-md);
+}
+
+.food-list-card h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  color: var(--text-primary);
+}
+
+/* 图表卡片 */
+.chart-card {
+  background: var(--bg-card);
+  border-radius: var(--border-radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-md);
+}
+
+.chart-card h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  color: var(--text-primary);
+}
+
+.chart-container {
+  position: relative;
+  height: 300px;
+  width: 100%;
+}
+
+.empty-message {
+  text-align: center;
+  color: var(--text-light);
+  padding: 48px 24px;
+  font-size: 16px;
+}
+
+/* 餐次分组 */
+.meal-section {
+  margin-bottom: 32px;
+}
+
+.meal-section:last-child {
+  margin-bottom: 0;
+}
+
+.meal-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.meal-icon {
+  font-size: 24px;
+}
+
+.meal-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.meal-calories {
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.meal-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 食物项（支持滑动删除） */
+.food-item {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  border-radius: var(--border-radius);
+  background: var(--bg-secondary);
+  transition: background 0.3s ease;
+  margin-bottom: 8px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.food-item-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  flex: 1;
+  min-width: 0;
+  transform: translateX(var(--swipe-x, 0px));
+  transition: transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  background: var(--bg-secondary);
+  border-radius: var(--border-radius);
+  z-index: 1;
+}
+
+.food-item:hover .food-item-inner {
+  background: var(--primary-light);
+}
+
+/* 滑动删除操作区 */
+.food-swipe-action {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 80px;
+  background: #ef4444;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 0 var(--border-radius) var(--border-radius) 0;
+  z-index: 0;
+  letter-spacing: 1px;
+}
+
+.food-swipe-action:active {
+  background: #dc2626;
+}
+
+/* ====== 批量确认区（待确认列表） ====== */
+
+.pending-summary {
+  background: var(--bg-card);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md);
+  margin-top: 16px;
+  overflow: hidden;
+  border: 2px solid var(--primary-color);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.pending-summary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  background: var(--primary-light);
+  border-bottom: 1px solid rgba(243, 116, 177, 0.2);
+}
+
+.pending-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.pending-stats {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.pending-stats strong {
+  font-size: 16px;
+  color: var(--text-primary);
+}
+
+.pending-item-list {
+  padding: 4px 12px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.pending-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 6px;
+  border-bottom: 1px solid #f3f4f6;
+  font-size: 14px;
+}
+
+.pending-item:last-child {
+  border-bottom: none;
+}
+
+.pending-item-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.pending-item-name {
+  flex: 1;
+  font-weight: 500;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pending-item-cal {
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.pending-item-remove {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background: #f3f4f6;
+  color: #9ca3af;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.pending-item-remove:hover {
+  background: #fee2e2;
+  color: #ef4444;
+}
+
+.pending-summary-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px;
+  background: #f9fafb;
+  border-top: 1px solid #e5e7eb;
+}
+
+.pending-macros {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.pending-summary-footer .btn {
+  min-width: 140px;
+}
+
+/* ====== 聚合餐食卡片 ====== */
+
+.food-item--meal {
+  flex-wrap: wrap;
+}
+
+.food-item--meal .food-item-inner {
+  cursor: pointer;
+}
+
+.meal-batch-icon {
+  font-size: 14px;
+  margin-right: 4px;
+}
+
+.meal-expand-hint {
+  font-size: 11px;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* 展开的菜品列表 */
+.meal-items-list {
+  display: none;
+  width: 100%;
+  padding: 0 12px 10px;
+  background: #fafafa;
+  border-radius: 0 0 var(--border-radius) var(--border-radius);
+  animation: mealExpand 0.25s ease;
+}
+
+.meal-items-list--open {
+  display: block;
+}
+
+@keyframes mealExpand {
+  from { max-height: 0; opacity: 0; }
+  to   { max-height: 300px; opacity: 1; }
+}
+
+.meal-sub-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  margin-top: 4px;
+  background: #fff;
+  border-radius: 8px;
+  font-size: 13px;
+  border: 1px solid #f0f0f0;
+}
+
+.meal-sub-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #e5e7eb;
+  color: #6b7280;
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.meal-sub-name {
+  flex: 1;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.meal-sub-category {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--text-primary);
+}
+
+.meal-sub-cal {
+  color: var(--text-primary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* 食物缩略图 */
+.food-thumb-wrap {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #e5e7eb;
+}
+
+.food-thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.food-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.food-name {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.food-ai-badge {
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.food-details {
+  font-size: 13px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.separator {
+  margin: 0 4px;
+}
+
+/* 宏量营养标签 */
+.food-macros {
+  display: flex;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.macro {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+
+.macro-protein {
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+}
+
+.macro-carbs {
+  background: rgba(245, 158, 11, 0.1);
+  color: #d97706;
+}
+
+.macro-fat {
+  background: rgba(59, 130, 246, 0.1);
+  color: #2563eb;
+}
+
+.food-calories {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.calories-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+/* 结果操作按钮 */
+.result-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.result-actions .btn {
+  flex: 1;
+  min-width: 80px;
+}
+
+.btn-text {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 6px 8px;
+}
+
+.btn-text:hover {
+  color: #ef4444;
+}
+
+/* ====== 历史记录页面 ====== */
+
+.history-summary {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.summary-stat {
+  flex: 1;
+  background: rgba(151, 128, 128, 0.368);
+  border-radius: var(--border-radius-md);
+  padding: 16px 12px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.summary-stat-value {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.summary-stat-label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* 空状态 */
+.history-empty {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.empty-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.empty-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.5);
+  margin-bottom: 8px;
+}
+
+.empty-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+/* 日期分组 */
+.history-date-group {
+  background: var(--bg-card);
+  border-radius: var(--border-radius-lg);
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.history-date-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.history-date-header:active {
+  background: var(--bg-secondary);
+}
+
+.history-date-info {
+  flex: 1;
+}
+
+.history-date-label {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.history-date-sub {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.history-date-summary {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.history-date-calories {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.history-date-calories small {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.history-date-count {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.history-expand-icon {
+  font-size: 14px;
+  color: var(--text-secondary);
+  transition: transform 0.25s ease;
+  flex-shrink: 0;
+}
+
+.history-date-group--open .history-expand-icon {
+  transform: rotate(180deg);
+}
+
+.history-date-records {
+  display: none;
+  padding: 0 12px 12px;
+}
+
+.history-date-group--open .history-date-records {
+  display: block;
+}
+
+.food-item--history {
+  margin-bottom: 6px;
+}
+
+.history-category-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+/* 返回按钮 */
+.nav-back-btn {
+  color: rgb(0, 0, 0);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  margin-right: 8px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.nav-back-btn:hover {
+  background: rgba(189, 170, 170, 0.1);
+}
+
+.calories-unit {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.967);
+  white-space: nowrap;
+}
+
+.btn-delete {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: all 0.3s ease;
+  padding: 8px;
+}
+
+.btn-delete:hover {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+/* ========== 总览页面样式 ========== */
+
+.dashboard-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.dashboard-header h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* 三大指标卡片网格 */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.metric-card {
+  background: var(--bg-card);
+  border-radius: var(--border-radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.metric-icon {
+  font-size: 48px;
+  flex-shrink: 0;
+}
+
+.metric-content {
+  flex: 1;
+}
+
+.metric-content h3 {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.metric-value {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.metric-number {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.metric-unit {
+  font-size: 16px;
+  color: var(--text-light);
+}
+
+.metric-label {
+  font-size: 13px;
+  color: var(--text-light);
+  margin-top: 4px;
+}
+
+/* 指标卡片主题色 */
+.metric-intake {
+  border-left: 4px solid #ee9fab;
+}
+
+.metric-burned {
+  border-left: 4px solid #78cede;
+}
+
+.metric-net {
+  border-left: 4px solid #f59e0b;
+}
+
+.metric-net.positive {
+  border-left-color: #ef4444;
+}
+
+.metric-net.negative {
+  border-left-color: #10b981;
+}
+
+/* 目标进度卡片 */
+.goal-progress-card {
+  background: var(--bg-card);
+  border-radius: var(--border-radius-lg);
+  padding: 28px;
+  margin-bottom: 32px;
+  box-shadow: var(--shadow-md);
+}
+
+.goal-progress-card h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: var(--text-primary);
+}
+
+.goal-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.goal-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.goal-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.goal-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.goal-progress-bar {
+  height: 12px;
+  background: var(--bg-secondary);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.goal-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981, #34d399);
+  border-radius: 6px;
+  transition: width 0.5s ease, background 0.3s ease;
+}
+
+.goal-progress-fill.over-goal {
+  background: linear-gradient(90deg, #ef4444, #fca5a5);
+  animation: pulse 2s infinite;
+}
+
+.goal-detail {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-light);
+}
+
+/* 摘要卡片网格 */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.summary-card {
+  background: var(--bg-card);
+  border-radius: var(--border-radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+}
+
+.summary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.summary-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.summary-link {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.summary-link:hover {
+  color: var(--primary-dark);
+}
+
+.summary-content {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* 总览摘要项 - 紧凑列表样式 */
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.summary-item:hover {
+  background: var(--primary-light);
+  transform: translateX(2px);
+}
+
+.summary-item:last-child {
+  margin-bottom: 0;
+}
+
+.summary-name {
+  font-weight: 500;
+  color: var(--text-primary);
+  font-size: 14px;
+  flex: 1;
+}
+
+.summary-calories {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 15px;
+  white-space: nowrap;
+  margin-left: 12px;
+}
+
+.empty-text {
+  text-align: center;
+  color: var(--text-light);
+  padding: 24px 0;
+}
+
+/* ========== 页脚样式 ========== */
+
+.footer {
+  background: var(--bg-card);
+  border-top: 1px solid var(--border-color);
+  padding: 24px 0;
+  text-align: center;
+  margin-top: 48px;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.footer-signature {
+  color: #9ca3af;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  margin: 0;
+}
+
+.footer-signature .heart {
+  color: #ef4444;
+  font-size: 12px;
+  display: inline-block;
+  animation: heartbeat 1.5s ease-in-out infinite;
+  margin: 0 4px;
+}
+
+@keyframes heartbeat {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* ========== 响应式设计 ========== */
+
+@media (max-width: 768px) {
+  .auth-card {
+    padding: 32px 24px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-content {
+    padding: 0 16px;
+  }
+
+  .nav-left h1 {
+    font-size: 18px;
+  }
+
+  .user-name {
+    display: none;
+  }
+
+  .app-container {
+    padding: 24px 16px;
+  }
+
+  .stats-card,
+  .add-food-card,
+  .food-list-card {
+    padding: 24px 20px;
+  }
+
+  .calorie-number {
+    font-size: 48px;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-header h1 {
+    font-size: 28px;
+  }
+
+  .logo {
+    font-size: 48px;
+  }
+}

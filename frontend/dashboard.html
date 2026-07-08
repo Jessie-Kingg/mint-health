@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seven-tenths full - 总览</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="app-page">
+    <!-- 顶部导航栏 -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="nav-left">
+                <span class="logo">🍃</span>
+                <h1>Seven-tenths full</h1>
+            </div>
+            <div class="nav-right">
+                <span id="userDisplay" class="user-name"></span>
+                <button class="btn btn-secondary btn-sm" onclick="handleLogout()">退出</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Tab 导航栏 -->
+    <div class="tab-navigation">
+        <div class="tab-nav-content">
+            <a href="dashboard.html" class="tab-link active">
+
+                <span class="tab-text">总览</span>
+            </a>
+            <a href="app.html" class="tab-link">
+
+                <span class="tab-text">我的饮食</span>
+            </a>
+            <a href="history.html" class="tab-link">
+
+                <span class="tab-text">历史记录</span>
+            </a>
+            <a href="exercise.html" class="tab-link">
+
+                <span class="tab-text">今日运动</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="app-container">
+        <!-- 日期显示 -->
+        <div class="dashboard-header">
+            <h2 id="currentDate"></h2>
+        </div>
+
+        <!-- 三大核心指标 -->
+        <div class="metrics-grid">
+            <!-- 今日摄入 -->
+            <div class="metric-card metric-intake">
+                <div class="metric-icon">🍽️</div>
+                <div class="metric-content">
+                    <h3>今天吃的怎么样？</h3>
+                    <div class="metric-value">
+                        <span id="totalIntake" class="metric-number">0</span>
+                        <span class="metric-unit">千卡</span>
+                    </div>
+                    <p class="metric-label">来自饮食</p>
+                </div>
+            </div>
+
+            <!-- 今日消耗 -->
+            <div class="metric-card metric-burned">
+                <div class="metric-icon">💪</div>
+                <div class="metric-content">
+                    <h3>今天运动了吗？</h3>
+                    <div class="metric-value">
+                        <span id="totalBurned" class="metric-number">0</span>
+                        <span class="metric-unit">千卡</span>
+                    </div>
+                    <p class="metric-label">来自运动</p>
+                </div>
+            </div>
+
+            <!-- 净卡路里 -->
+            <div class="metric-card metric-net">
+                <div class="metric-icon">⚖️</div>
+                <div class="metric-content">
+                    <h3>今天还能吃多少？</h3>
+                    <div class="metric-value">
+                        <span id="netCalories" class="metric-number">0</span>
+                        <span class="metric-unit">千卡</span>
+                    </div>
+                    <p id="netStatus" class="metric-label">实际热量</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 每日目标进度 -->
+        <div class="goal-progress-card">
+            <h2>每日目标进度</h2>
+            <div class="goal-info">
+                <div class="goal-item">
+                    <span class="goal-label">摄入目标</span>
+                    <span id="calorieGoal" class="goal-value">1800 千卡</span>
+                </div>
+                <div class="goal-progress-bar">
+                    <div id="goalProgressBar" class="goal-progress-fill"></div>
+                </div>
+                <div class="goal-detail">
+                    <span id="goalProgressText"></span>
+                    <span id="goalProgressPercent"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 今日详情摘要 -->
+        <div class="summary-grid">
+            <!-- 饮食摘要 -->
+            <div class="summary-card">
+                <div class="summary-header">
+                    <h3>🍽️ 今日饮食</h3>
+                    <a href="app.html" class="summary-link">查看详情 →</a>
+                </div>
+                <div id="foodSummary" class="summary-content">
+                    <p class="empty-text">暂无记录</p>
+                </div>
+            </div>
+
+            <!-- 运动摘要 -->
+            <div class="summary-card">
+                <div class="summary-header">
+                    <h3>💪 今日运动</h3>
+                    <a href="exercise.html" class="summary-link">查看详情 →</a>
+                </div>
+                <div id="exerciseSummary" class="summary-content">
+                    <p class="empty-text">暂无记录</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7天趋势对比图表 -->
+        <div class="chart-card">
+            <h2>最近 7 天趋势对比</h2>
+            <div class="chart-container">
+                <canvas id="trendChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- 引入 Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!-- 引入 JavaScript 文件 -->
+    <script src="js/env-config.js"></script>
+    <script type="module" src="js/database.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/dashboard.js"></script>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-signature">
+                有任何问题请联系我：<a href="mailto:1920455284@qq.com">1920455284@qq.com </a>
+            </p>
+            <p>Designed by Jessie</p>
+        </div>
+    </footer>
+
+</body>

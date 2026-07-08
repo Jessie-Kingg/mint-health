@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seven-tenths full - 运动打卡</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="app-page">
+    <!-- 顶部导航栏 -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="nav-left">
+                <span class="logo">🍃</span>
+                <h1>Seven-tenths full</h1>
+            </div>
+            <div class="nav-right">
+                <span id="userDisplay" class="user-name"></span>
+                <button class="btn btn-secondary btn-sm" onclick="handleLogout()">退出</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Tab 导航栏 -->
+    <div class="tab-navigation">
+        <div class="tab-nav-content">
+            <a href="dashboard.html" class="tab-link">
+
+                <span class="tab-text">总览</span>
+            </a>
+            <a href="app.html" class="tab-link">
+
+                <span class="tab-text">我的饮食</span>
+            </a>
+            <a href="history.html" class="tab-link">
+
+                <span class="tab-text">历史记录</span>
+            </a>
+            <a href="exercise.html" class="tab-link active">
+
+                <span class="tab-text">今日运动</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="app-container">
+        <!-- 今日消耗总览 -->
+        <div class="stats-card stats-card-exercise">
+            <h2>今日消耗</h2>
+
+            <!-- 圆形进度环容器 -->
+            <div class="circular-progress-container">
+                <!-- SVG圆环 -->
+                <svg class="progress-ring" viewBox="0 0 200 200">
+                    <!-- 底色圆环 -->
+                    <circle class="progress-ring-track" cx="100" cy="100" r="85" />
+                    <!-- 进度圆环 -->
+                    <circle id="exerciseProgressRing" class="progress-ring-fill-exercise" cx="100" cy="100" r="85" />
+                </svg>
+
+                <!-- 中心内容 -->
+                <div class="progress-ring-content">
+                    <div class="calorie-display-center">
+                        <span id="totalBurned" class="calorie-number-center">0</span>
+                        <span class="calorie-unit-center">千卡</span>
+                    </div>
+                    <div class="goal-display-center">
+                        <span class="goal-label-center">今日累计消耗</span>
+                    </div>
+                </div>
+            </div>
+
+            <p class="date-display" id="currentDate"></p>
+        </div>
+
+        <!-- 添加运动记录表单 -->
+        <div class="add-food-card">
+            <h2>添加运动记录</h2>
+
+            <form id="addExerciseForm" onsubmit="handleAddExercise(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="exerciseName">运动项目 *</label>
+                        <select id="exerciseName" required>
+                            <option value="">请选择运动项目</option>
+                            <option value="跑步">跑步</option>
+                            <option value="快走">快走</option>
+                            <option value="骑行">骑行</option>
+                            <option value="游泳">游泳</option>
+                            <option value="瑜伽">瑜伽</option>
+                            <option value="健身">健身</option>
+                            <option value="篮球">篮球</option>
+                            <option value="羽毛球">羽毛球</option>
+                            <option value="跳绳">跳绳</option>
+                            <option value="爬楼梯">爬楼梯</option>
+                            <option value="其他">其他</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="duration">时长 (分钟) *</label>
+                        <input type="number" id="duration" placeholder="例如：30" min="1" step="1" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="caloriesBurned">消耗卡路里 (千卡) *</label>
+                        <input type="number" id="caloriesBurned" placeholder="例如：200" min="0" step="0.1" required>
+                        <small class="form-hint">温馨提示：跑步约10千卡/分钟，快走约5千卡/分钟</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="intensity">运动强度</label>
+                        <select id="intensity">
+                            <option value="low">轻度</option>
+                            <option value="medium" selected>中度</option>
+                            <option value="high">高强度</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="exerciseDate">日期</label>
+                        <input type="date" id="exerciseDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="exerciseTime">时间</label>
+                        <input type="time" id="exerciseTime">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">备注</label>
+                    <input type="text" id="notes" placeholder="例如：晨跑、健身房等">
+                </div>
+
+                <div id="addExerciseError" class="error-message"></div>
+                <div id="addExerciseSuccess" class="success-message"></div>
+
+                <button type="submit" class="btn btn-primary">
+                    保存记录
+                </button>
+            </form>
+        </div>
+
+        <!-- 运动记录列表 -->
+        <div class="food-list-card">
+            <h2>今日记录</h2>
+            <div id="exerciseList" class="food-list">
+                <!-- 记录将通过 JavaScript 动态添加 -->
+            </div>
+        </div>
+
+        <!-- 7天运动趋势图表 -->
+        <div class="chart-card">
+            <h2>最近 7 天运动趋势</h2>
+            <div class="chart-container">
+                <canvas id="exerciseChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- 引入 Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!-- 引入 JavaScript 文件 -->
+    <script src="js/env-config.js"></script>
+    <script type="module" src="js/database.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/exercise.js"></script>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-signature">
+                <a href="mailto:1920455284@qq.com">1920455284@qq.com</a>
+            </p>
+            <p>Designed by Jessie </p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

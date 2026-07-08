@@ -1,0 +1,62 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+venv/
+.venv/
+env/
+*.egg
+
+# ===== 环境变量（含 API Key） =====
+.env
+*.env
+!.env.example
+
+# ===== ChromaDB 向量数据库 =====
+chroma_db/
+*.sqlite3
+
+# ===== 数据备份 =====
+backup/
+*.json.bak
+
+# ===== IDE / 编辑器 =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# ===== OS 系统文件 =====
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ===== Node / 前端 =====
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ===== Docker =====
+docker-compose.override.yml
+
+# ===== Claude / Memory =====
+.claude/
+memory/
+MEMORY.md
+
+# ===== 日志 =====
+*.log
+logs/
+
+# ===== 临时文件 =====
+tmp/
+temp/
+*.tmp

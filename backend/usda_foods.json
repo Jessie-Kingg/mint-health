@@ -1,0 +1,762 @@
+[
+  {
+    "id": "usda_rice_001",
+    "name_en": "Cooked White Rice",
+    "name_cn": "白米饭",
+    "category": "主食",
+    "subcategory": "谷物",
+    "nutrition_per_100g": {
+      "calories_kcal": 116,
+      "protein_g": 2.6,
+      "carbs_g": 25.9,
+      "fat_g": 0.3,
+      "fiber_g": 0.3,
+      "water_g": 68.4,
+      "sugar_g": 0.1
+    },
+    "serving_size": "1碗 (150g)",
+    "serving_calories": 174,
+    "description": "白米饭是亚洲最常见的主食，由精白米加水蒸煮而成。主要提供碳水化合物，升糖指数较高，建议搭配蔬菜和蛋白质食用。"
+  },
+  {
+    "id": "usda_noodles_002",
+    "name_en": "Cooked Noodles",
+    "name_cn": "面条",
+    "category": "主食",
+    "subcategory": "面食",
+    "nutrition_per_100g": {
+      "calories_kcal": 137,
+      "protein_g": 4.5,
+      "carbs_g": 25.0,
+      "fat_g": 1.2,
+      "fiber_g": 0.8,
+      "water_g": 67.0,
+      "sugar_g": 0.4
+    },
+    "serving_size": "1碗 (250g)",
+    "serving_calories": 343,
+    "description": "面条由小麦粉制成，是中式饮食的重要主食。煮熟后口感软滑，常配以汤或酱料食用。碳水含量较高，能提供充足能量。"
+  },
+  {
+    "id": "usda_bread_003",
+    "name_en": "Wheat Bread",
+    "name_cn": "面包",
+    "category": "主食",
+    "subcategory": "烘焙",
+    "nutrition_per_100g": {
+      "calories_kcal": 266,
+      "protein_g": 8.5,
+      "carbs_g": 49.0,
+      "fat_g": 3.4,
+      "fiber_g": 2.7,
+      "water_g": 36.0,
+      "sugar_g": 5.0
+    },
+    "serving_size": "2片 (60g)",
+    "serving_calories": 160,
+    "description": "面包是西式主食，由小麦粉发酵烘烤制成。全麦面包比白面包含更多膳食纤维，饱腹感更强。适合早餐搭配牛奶或鸡蛋食用。"
+  },
+  {
+    "id": "usda_steamed_bun_004",
+    "name_en": "Steamed Bun (Mantou)",
+    "name_cn": "馒头",
+    "category": "主食",
+    "subcategory": "面食",
+    "nutrition_per_100g": {
+      "calories_kcal": 223,
+      "protein_g": 7.0,
+      "carbs_g": 44.2,
+      "fat_g": 1.1,
+      "fiber_g": 1.3,
+      "water_g": 45.0,
+      "sugar_g": 1.0
+    },
+    "serving_size": "1个 (100g)",
+    "serving_calories": 223,
+    "description": "馒头是中国北方的传统主食，由小麦粉发酵蒸制而成。口感松软，碳水化合物含量高，是快速补充能量的好选择。"
+  },
+  {
+    "id": "usda_dumpling_005",
+    "name_en": "Dumpling (Jiaozi)",
+    "name_cn": "饺子",
+    "category": "主食",
+    "subcategory": "面食",
+    "nutrition_per_100g": {
+      "calories_kcal": 198,
+      "protein_g": 7.5,
+      "carbs_g": 28.0,
+      "fat_g": 7.2,
+      "fiber_g": 1.2,
+      "water_g": 55.0,
+      "sugar_g": 1.5
+    },
+    "serving_size": "10个 (200g)",
+    "serving_calories": 396,
+    "description": "饺子是中式传统食物，由面皮包裹肉馅或菜馅制成。水煮或蒸制，营养均衡，含碳水、蛋白质和脂肪，是完整的一餐选择。"
+  },
+  {
+    "id": "usda_chicken_breast_006",
+    "name_en": "Chicken Breast",
+    "name_cn": "鸡胸肉",
+    "category": "肉类",
+    "subcategory": "禽肉",
+    "nutrition_per_100g": {
+      "calories_kcal": 167,
+      "protein_g": 25.3,
+      "carbs_g": 0,
+      "fat_g": 6.8,
+      "fiber_g": 0,
+      "water_g": 66.0,
+      "sugar_g": 0
+    },
+    "serving_size": "1块 (150g)",
+    "serving_calories": 251,
+    "description": "鸡胸肉是优质低脂蛋白质来源，深受健身人群喜爱。脂肪含量低，蛋白质含量极高，适合减脂期食用。可以煎、烤、煮或蒸。"
+  },
+  {
+    "id": "usda_egg_007",
+    "name_en": "Chicken Egg",
+    "name_cn": "鸡蛋",
+    "category": "肉类",
+    "subcategory": "蛋类",
+    "nutrition_per_100g": {
+      "calories_kcal": 155,
+      "protein_g": 12.6,
+      "carbs_g": 1.1,
+      "fat_g": 10.6,
+      "fiber_g": 0,
+      "water_g": 74.0,
+      "sugar_g": 0.4
+    },
+    "serving_size": "2个 (100g)",
+    "serving_calories": 155,
+    "description": "鸡蛋是最完整的蛋白质来源之一，含所有必需氨基酸。蛋黄富含卵磷脂和维生素，每天1-2个对健康有益。可煮、炒、蒸多种方式烹饪。"
+  },
+  {
+    "id": "usda_pork_008",
+    "name_en": "Pork",
+    "name_cn": "猪肉",
+    "category": "肉类",
+    "subcategory": "畜肉",
+    "nutrition_per_100g": {
+      "calories_kcal": 242,
+      "protein_g": 16.5,
+      "carbs_g": 0,
+      "fat_g": 19.5,
+      "fiber_g": 0,
+      "water_g": 63.0,
+      "sugar_g": 0
+    },
+    "serving_size": "1份 (100g)",
+    "serving_calories": 242,
+    "description": "猪肉是最常见的畜肉，脂肪含量因部位不同差异较大。五花肉脂肪含量高，里脊肉较瘦。富含维生素B1，是中式烹饪中使用最广泛的肉类。"
+  },
+  {
+    "id": "usda_beef_009",
+    "name_en": "Beef",
+    "name_cn": "牛肉",
+    "category": "肉类",
+    "subcategory": "畜肉",
+    "nutrition_per_100g": {
+      "calories_kcal": 182,
+      "protein_g": 22.0,
+      "carbs_g": 0,
+      "fat_g": 10.0,
+      "fiber_g": 0,
+      "water_g": 67.0,
+      "sugar_g": 0
+    },
+    "serving_size": "1份 (150g)",
+    "serving_calories": 273,
+    "description": "牛肉是优质红肉，蛋白质含量高，含丰富的铁和锌。适合炖、炒、烤等多种烹饪方式。建议选择瘦牛肉部位以减少饱和脂肪摄入。"
+  },
+  {
+    "id": "usda_fish_010",
+    "name_en": "Fish (General)",
+    "name_cn": "鱼肉",
+    "category": "肉类",
+    "subcategory": "海鲜",
+    "nutrition_per_100g": {
+      "calories_kcal": 120,
+      "protein_g": 20.0,
+      "carbs_g": 0,
+      "fat_g": 4.0,
+      "fiber_g": 0,
+      "water_g": 74.0,
+      "sugar_g": 0
+    },
+    "serving_size": "1块 (150g)",
+    "serving_calories": 180,
+    "description": "鱼肉是优质低脂蛋白，含丰富的Omega-3不饱和脂肪酸，对心脑血管健康有益。清蒸是最健康的烹饪方式，能最大程度保留营养。"
+  },
+  {
+    "id": "usda_shrimp_011",
+    "name_en": "Shrimp",
+    "name_cn": "虾",
+    "category": "肉类",
+    "subcategory": "海鲜",
+    "nutrition_per_100g": {
+      "calories_kcal": 99,
+      "protein_g": 21.0,
+      "carbs_g": 0.2,
+      "fat_g": 0.8,
+      "fiber_g": 0,
+      "water_g": 76.0,
+      "sugar_g": 0
+    },
+    "serving_size": "10只 (100g)",
+    "serving_calories": 99,
+    "description": "虾是低脂高蛋白海鲜，热量极低。含丰富的硒和维生素B12。清蒸或白灼最能保留鲜味，油炸会增加大量热量。"
+  },
+  {
+    "id": "usda_tofu_012",
+    "name_en": "Tofu",
+    "name_cn": "豆腐",
+    "category": "蔬菜",
+    "subcategory": "豆制品",
+    "nutrition_per_100g": {
+      "calories_kcal": 76,
+      "protein_g": 8.1,
+      "carbs_g": 1.9,
+      "fat_g": 4.8,
+      "fiber_g": 0.3,
+      "water_g": 84.0,
+      "sugar_g": 0.5
+    },
+    "serving_size": "1块 (300g)",
+    "serving_calories": 228,
+    "description": "豆腐是传统大豆制品，是素食者的重要蛋白质来源。含大豆异黄酮，对女性健康有益。口感嫩滑，可煮汤、煎炒或凉拌。"
+  },
+  {
+    "id": "usda_tomato_013",
+    "name_en": "Tomato",
+    "name_cn": "番茄（西红柿）",
+    "category": "蔬菜",
+    "subcategory": "茄果类",
+    "nutrition_per_100g": {
+      "calories_kcal": 18,
+      "protein_g": 0.9,
+      "carbs_g": 3.9,
+      "fat_g": 0.2,
+      "fiber_g": 1.2,
+      "water_g": 94.0,
+      "sugar_g": 2.6
+    },
+    "serving_size": "1个 (150g)",
+    "serving_calories": 27,
+    "description": "番茄热量极低，富含番茄红素和维生素C。番茄红素是强效抗氧化剂，加热后更易吸收。生吃可保留更多维生素C。"
+  },
+  {
+    "id": "usda_potato_014",
+    "name_en": "Potato",
+    "name_cn": "土豆",
+    "category": "蔬菜",
+    "subcategory": "根茎类",
+    "nutrition_per_100g": {
+      "calories_kcal": 77,
+      "protein_g": 2.0,
+      "carbs_g": 17.5,
+      "fat_g": 0.1,
+      "fiber_g": 2.2,
+      "water_g": 79.0,
+      "sugar_g": 0.8
+    },
+    "serving_size": "1个 (200g)",
+    "serving_calories": 154,
+    "description": "土豆是淀粉类蔬菜，碳水含量较高但脂肪极低。富含钾和维生素C。烹饪方式对热量影响很大：蒸煮低卡，油炸薯条热量可增加3-4倍。"
+  },
+  {
+    "id": "usda_broccoli_015",
+    "name_en": "Broccoli",
+    "name_cn": "西兰花",
+    "category": "蔬菜",
+    "subcategory": "十字花科",
+    "nutrition_per_100g": {
+      "calories_kcal": 34,
+      "protein_g": 2.8,
+      "carbs_g": 6.6,
+      "fat_g": 0.4,
+      "fiber_g": 2.6,
+      "water_g": 89.0,
+      "sugar_g": 1.7
+    },
+    "serving_size": "1碗 (150g)",
+    "serving_calories": 51,
+    "description": "西兰花是营养密度极高的蔬菜，含丰富的维生素C、K和膳食纤维。含萝卜硫素，具有抗癌潜力。清蒸或快炒最能保留营养。"
+  },
+  {
+    "id": "usda_spinach_016",
+    "name_en": "Spinach",
+    "name_cn": "菠菜",
+    "category": "蔬菜",
+    "subcategory": "叶菜类",
+    "nutrition_per_100g": {
+      "calories_kcal": 23,
+      "protein_g": 2.9,
+      "carbs_g": 3.6,
+      "fat_g": 0.4,
+      "fiber_g": 2.2,
+      "water_g": 91.0,
+      "sugar_g": 0.4
+    },
+    "serving_size": "1碗 (200g)",
+    "serving_calories": 46,
+    "description": "菠菜富含铁、钙和维生素K，热量极低。草酸含量较高，焯水后可减少草酸。适合清炒、煮汤或凉拌。"
+  },
+  {
+    "id": "usda_cucumber_017",
+    "name_en": "Cucumber",
+    "name_cn": "黄瓜",
+    "category": "蔬菜",
+    "subcategory": "瓜类",
+    "nutrition_per_100g": {
+      "calories_kcal": 16,
+      "protein_g": 0.7,
+      "carbs_g": 2.9,
+      "fat_g": 0.1,
+      "fiber_g": 0.5,
+      "water_g": 95.0,
+      "sugar_g": 1.7
+    },
+    "serving_size": "1根 (200g)",
+    "serving_calories": 32,
+    "description": "黄瓜含水量高达95%，热量极低，是理想的减肥蔬菜。富含维生素K和钾。可生吃、凉拌或做沙拉。"
+  },
+  {
+    "id": "usda_carrot_018",
+    "name_en": "Carrot",
+    "name_cn": "胡萝卜",
+    "category": "蔬菜",
+    "subcategory": "根茎类",
+    "nutrition_per_100g": {
+      "calories_kcal": 41,
+      "protein_g": 0.9,
+      "carbs_g": 9.6,
+      "fat_g": 0.2,
+      "fiber_g": 2.8,
+      "water_g": 88.0,
+      "sugar_g": 4.7
+    },
+    "serving_size": "1根 (100g)",
+    "serving_calories": 41,
+    "description": "胡萝卜富含β-胡萝卜素（维生素A前体），对视力健康至关重要。橙色越深，胡萝卜素含量越高。用油烹调有助于胡萝卜素的吸收。"
+  },
+  {
+    "id": "usda_apple_019",
+    "name_en": "Apple",
+    "name_cn": "苹果",
+    "category": "水果",
+    "subcategory": "仁果类",
+    "nutrition_per_100g": {
+      "calories_kcal": 52,
+      "protein_g": 0.3,
+      "carbs_g": 13.8,
+      "fat_g": 0.2,
+      "fiber_g": 2.4,
+      "water_g": 85.0,
+      "sugar_g": 10.4
+    },
+    "serving_size": "1个 (200g)",
+    "serving_calories": 104,
+    "description": "苹果是最常见的水果之一，富含膳食纤维和抗氧化物质。果胶有助于降低胆固醇。建议带皮食用以获取更多纤维。"
+  },
+  {
+    "id": "usda_banana_020",
+    "name_en": "Banana",
+    "name_cn": "香蕉",
+    "category": "水果",
+    "subcategory": "热带水果",
+    "nutrition_per_100g": {
+      "calories_kcal": 89,
+      "protein_g": 1.1,
+      "carbs_g": 22.8,
+      "fat_g": 0.3,
+      "fiber_g": 2.6,
+      "water_g": 74.0,
+      "sugar_g": 12.2
+    },
+    "serving_size": "1根 (120g)",
+    "serving_calories": 107,
+    "description": "香蕉是优质快速能量来源，富含钾元素，有助于预防运动抽筋。碳水含量较高，适合运动前后补充能量。成熟度越高越甜。"
+  },
+  {
+    "id": "usda_orange_021",
+    "name_en": "Orange",
+    "name_cn": "橙子",
+    "category": "水果",
+    "subcategory": "柑橘类",
+    "nutrition_per_100g": {
+      "calories_kcal": 47,
+      "protein_g": 0.9,
+      "carbs_g": 11.8,
+      "fat_g": 0.1,
+      "fiber_g": 2.4,
+      "water_g": 86.0,
+      "sugar_g": 9.4
+    },
+    "serving_size": "1个 (200g)",
+    "serving_calories": 94,
+    "description": "橙子富含维生素C，一个即可满足全天VC需求。含类黄酮等抗氧化物质。建议食用完整水果而非榨汁，以保留膳食纤维。"
+  },
+  {
+    "id": "usda_grape_022",
+    "name_en": "Grape",
+    "name_cn": "葡萄",
+    "category": "水果",
+    "subcategory": "浆果类",
+    "nutrition_per_100g": {
+      "calories_kcal": 69,
+      "protein_g": 0.7,
+      "carbs_g": 18.1,
+      "fat_g": 0.2,
+      "fiber_g": 0.9,
+      "water_g": 80.0,
+      "sugar_g": 15.5
+    },
+    "serving_size": "1串 (200g)",
+    "serving_calories": 138,
+    "description": "葡萄含糖量较高，热量在水果中偏中上。红葡萄含白藜芦醇等抗氧化多酚。建议控制食用量，一次一小串即可。"
+  },
+  {
+    "id": "usda_watermelon_023",
+    "name_en": "Watermelon",
+    "name_cn": "西瓜",
+    "category": "水果",
+    "subcategory": "瓜类",
+    "nutrition_per_100g": {
+      "calories_kcal": 30,
+      "protein_g": 0.6,
+      "carbs_g": 7.6,
+      "fat_g": 0.2,
+      "fiber_g": 0.4,
+      "water_g": 91.0,
+      "sugar_g": 6.2
+    },
+    "serving_size": "1片 (300g)",
+    "serving_calories": 90,
+    "description": "西瓜含水量超90%，热量极低，是夏日消暑佳品。含番茄红素和瓜氨酸。虽然单次食用量较大，但总热量不高。"
+  },
+  {
+    "id": "usda_strawberry_024",
+    "name_en": "Strawberry",
+    "name_cn": "草莓",
+    "category": "水果",
+    "subcategory": "浆果类",
+    "nutrition_per_100g": {
+      "calories_kcal": 32,
+      "protein_g": 0.7,
+      "carbs_g": 7.7,
+      "fat_g": 0.3,
+      "fiber_g": 2.0,
+      "water_g": 90.0,
+      "sugar_g": 4.9
+    },
+    "serving_size": "10颗 (150g)",
+    "serving_calories": 48,
+    "description": "草莓热量低、维生素C含量极高，甚至高于橙子。含花青素和鞣花酸，抗氧化能力强。建议彻底清洗后再食用。"
+  },
+  {
+    "id": "usda_mango_025",
+    "name_en": "Mango",
+    "name_cn": "芒果",
+    "category": "水果",
+    "subcategory": "热带水果",
+    "nutrition_per_100g": {
+      "calories_kcal": 60,
+      "protein_g": 0.8,
+      "carbs_g": 15.0,
+      "fat_g": 0.4,
+      "fiber_g": 1.6,
+      "water_g": 83.0,
+      "sugar_g": 13.7
+    },
+    "serving_size": "1个 (200g)",
+    "serving_calories": 120,
+    "description": "芒果是热带水果之王，富含维生素A和C。糖分较高，糖尿病患者需控制食用量。果肉金黄香甜，可直接食用或做甜品。"
+  },
+  {
+    "id": "usda_milk_026",
+    "name_en": "Whole Milk",
+    "name_cn": "牛奶",
+    "category": "饮料",
+    "subcategory": "乳制品",
+    "nutrition_per_100g": {
+      "calories_kcal": 61,
+      "protein_g": 3.2,
+      "carbs_g": 4.8,
+      "fat_g": 3.3,
+      "fiber_g": 0,
+      "water_g": 88.0,
+      "sugar_g": 4.8
+    },
+    "serving_size": "1杯 (250ml)",
+    "serving_calories": 153,
+    "description": "牛奶是优质钙和蛋白质来源，含所有必需氨基酸。每天一杯牛奶有助于骨骼健康。乳糖不耐受者可选择酸奶或舒化奶替代。"
+  },
+  {
+    "id": "usda_yogurt_027",
+    "name_en": "Yogurt",
+    "name_cn": "酸奶",
+    "category": "饮料",
+    "subcategory": "乳制品",
+    "nutrition_per_100g": {
+      "calories_kcal": 63,
+      "protein_g": 3.5,
+      "carbs_g": 7.0,
+      "fat_g": 2.5,
+      "fiber_g": 0,
+      "water_g": 86.0,
+      "sugar_g": 7.0
+    },
+    "serving_size": "1杯 (200g)",
+    "serving_calories": 126,
+    "description": "酸奶由牛奶发酵制成，含益生菌有益肠道健康。蛋白质和钙含量与牛奶相当。建议选择无糖或低糖酸奶以减少额外糖分摄入。"
+  },
+  {
+    "id": "usda_soymilk_028",
+    "name_en": "Soy Milk",
+    "name_cn": "豆浆",
+    "category": "饮料",
+    "subcategory": "植物奶",
+    "nutrition_per_100g": {
+      "calories_kcal": 33,
+      "protein_g": 2.9,
+      "carbs_g": 1.2,
+      "fat_g": 1.5,
+      "fiber_g": 0.4,
+      "water_g": 93.0,
+      "sugar_g": 0.5
+    },
+    "serving_size": "1杯 (300ml)",
+    "serving_calories": 99,
+    "description": "豆浆是传统中式早餐饮品，由大豆磨制而成。热量低于牛奶，含大豆蛋白和大豆异黄酮。不加糖的纯豆浆更健康。"
+  },
+  {
+    "id": "usda_cola_029",
+    "name_en": "Cola",
+    "name_cn": "可乐",
+    "category": "饮料",
+    "subcategory": "碳酸饮料",
+    "nutrition_per_100g": {
+      "calories_kcal": 42,
+      "protein_g": 0,
+      "carbs_g": 10.6,
+      "fat_g": 0,
+      "fiber_g": 0,
+      "water_g": 89.0,
+      "sugar_g": 10.6
+    },
+    "serving_size": "1罐 (330ml)",
+    "serving_calories": 139,
+    "description": "可乐是含糖碳酸饮料，热量全部来自添加糖，无任何营养价值。一罐可乐含约35克糖。长期大量饮用增加肥胖和糖尿病风险。建议用无糖茶饮替代。"
+  },
+  {
+    "id": "usda_chocolate_030",
+    "name_en": "Milk Chocolate",
+    "name_cn": "巧克力",
+    "category": "零食",
+    "subcategory": "糖果",
+    "nutrition_per_100g": {
+      "calories_kcal": 546,
+      "protein_g": 4.9,
+      "carbs_g": 59.4,
+      "fat_g": 31.3,
+      "fiber_g": 7.0,
+      "water_g": 1.0,
+      "sugar_g": 51.0
+    },
+    "serving_size": "1小块 (30g)",
+    "serving_calories": 164,
+    "description": "巧克力热量密度极高，富含糖和脂肪。黑巧克力（可可含量>70%）含更多抗氧化物质，适量食用对心血管有益。牛奶巧克力和白巧克力糖分更高，营养价值低。"
+  },
+  {
+    "id": "usda_icecream_031",
+    "name_en": "Ice Cream",
+    "name_cn": "冰淇淋",
+    "category": "零食",
+    "subcategory": "冷冻甜品",
+    "nutrition_per_100g": {
+      "calories_kcal": 207,
+      "protein_g": 3.5,
+      "carbs_g": 24.0,
+      "fat_g": 11.0,
+      "fiber_g": 0.7,
+      "water_g": 60.0,
+      "sugar_g": 21.0
+    },
+    "serving_size": "1球 (80g)",
+    "serving_calories": 166,
+    "description": "冰淇淋是冷冻乳制品甜品，含大量糖和饱和脂肪。偶尔食用可接受，但不宜作为日常甜品。建议选择小份或水果替代。"
+  },
+  {
+    "id": "usda_peach_032",
+    "name_en": "Peach",
+    "name_cn": "桃子",
+    "category": "水果",
+    "subcategory": "核果类",
+    "nutrition_per_100g": {
+      "calories_kcal": 39,
+      "protein_g": 0.9,
+      "carbs_g": 9.5,
+      "fat_g": 0.3,
+      "fiber_g": 1.5,
+      "water_g": 88.0,
+      "sugar_g": 8.4
+    },
+    "serving_size": "1个 (150g)",
+    "serving_calories": 59,
+    "description": "桃子是夏季时令水果，热量低，水分充足。含维生素A和C，以及多种抗氧化物质。口感甜美多汁，可生吃或做水果沙拉。"
+  },
+  {
+    "id": "usda_kiwi_033",
+    "name_en": "Kiwi Fruit",
+    "name_cn": "猕猴桃",
+    "category": "水果",
+    "subcategory": "热带水果",
+    "nutrition_per_100g": {
+      "calories_kcal": 61,
+      "protein_g": 1.1,
+      "carbs_g": 14.7,
+      "fat_g": 0.5,
+      "fiber_g": 3.0,
+      "water_g": 83.0,
+      "sugar_g": 9.0
+    },
+    "serving_size": "1个 (80g)",
+    "serving_calories": 49,
+    "description": "猕猴桃是维C之王，一个即可满足全天VC需求。膳食纤维含量高，有助于消化。含猕猴桃蛋白酶，有助于蛋白质消化。"
+  },
+  {
+    "id": "usda_avocado_034",
+    "name_en": "Avocado",
+    "name_cn": "牛油果",
+    "category": "水果",
+    "subcategory": "热带水果",
+    "nutrition_per_100g": {
+      "calories_kcal": 160,
+      "protein_g": 2.0,
+      "carbs_g": 8.5,
+      "fat_g": 14.7,
+      "fiber_g": 6.7,
+      "water_g": 73.0,
+      "sugar_g": 0.7
+    },
+    "serving_size": "半个 (70g)",
+    "serving_calories": 112,
+    "description": "牛油果是脂肪含量最高的水果，但以单不饱和脂肪酸（健康脂肪）为主。富含膳食纤维和钾。口感绵密，常用于沙拉和三明治。虽然健康但热量较高，需控制份量。"
+  },
+  {
+    "id": "usda_corn_035",
+    "name_en": "Corn",
+    "name_cn": "玉米",
+    "category": "主食",
+    "subcategory": "粗粮",
+    "nutrition_per_100g": {
+      "calories_kcal": 112,
+      "protein_g": 3.3,
+      "carbs_g": 22.8,
+      "fat_g": 1.2,
+      "fiber_g": 2.7,
+      "water_g": 73.0,
+      "sugar_g": 6.3
+    },
+    "serving_size": "1根 (200g)",
+    "serving_calories": 224,
+    "description": "玉米是全谷物粗粮，含丰富的膳食纤维和叶黄素。B族维生素含量较高。可煮、烤或做玉米粥，是米饭的良好替代主食。"
+  },
+  {
+    "id": "usda_sweetpotato_036",
+    "name_en": "Sweet Potato",
+    "name_cn": "红薯",
+    "category": "主食",
+    "subcategory": "粗粮",
+    "nutrition_per_100g": {
+      "calories_kcal": 86,
+      "protein_g": 1.6,
+      "carbs_g": 20.1,
+      "fat_g": 0.1,
+      "fiber_g": 3.0,
+      "water_g": 77.0,
+      "sugar_g": 4.2
+    },
+    "serving_size": "1个 (200g)",
+    "serving_calories": 172,
+    "description": "红薯是优质粗粮主食，升糖指数低于白米饭。富含β-胡萝卜素和膳食纤维。烤红薯天然甜味，可替代甜食满足对甜味的渴望。"
+  },
+  {
+    "id": "usda_mushroom_037",
+    "name_en": "Mushroom",
+    "name_cn": "蘑菇",
+    "category": "蔬菜",
+    "subcategory": "菌菇类",
+    "nutrition_per_100g": {
+      "calories_kcal": 22,
+      "protein_g": 3.1,
+      "carbs_g": 3.3,
+      "fat_g": 0.3,
+      "fiber_g": 1.0,
+      "water_g": 92.0,
+      "sugar_g": 2.0
+    },
+    "serving_size": "1碗 (150g)",
+    "serving_calories": 33,
+    "description": "蘑菇是低热量、高蛋白蔬菜（在蔬菜中蛋白质含量较高）。含丰富的B族维生素和硒。口感鲜美，可替代部分肉类增加菜肴鲜味。"
+  },
+  {
+    "id": "usda_eggplant_038",
+    "name_en": "Eggplant",
+    "name_cn": "茄子",
+    "category": "蔬菜",
+    "subcategory": "茄果类",
+    "nutrition_per_100g": {
+      "calories_kcal": 25,
+      "protein_g": 1.0,
+      "carbs_g": 5.9,
+      "fat_g": 0.2,
+      "fiber_g": 3.0,
+      "water_g": 92.0,
+      "sugar_g": 3.5
+    },
+    "serving_size": "1根 (200g)",
+    "serving_calories": 50,
+    "description": "茄子热量极低但吸油能力强，烹饪方式决定最终热量。红烧茄子油脂含量可能很高，清蒸或凉拌更健康。含花青素等抗氧化物质。"
+  },
+  {
+    "id": "usda_lamb_039",
+    "name_en": "Lamb",
+    "name_cn": "羊肉",
+    "category": "肉类",
+    "subcategory": "畜肉",
+    "nutrition_per_100g": {
+      "calories_kcal": 203,
+      "protein_g": 19.0,
+      "carbs_g": 0,
+      "fat_g": 14.1,
+      "fiber_g": 0,
+      "water_g": 65.0,
+      "sugar_g": 0
+    },
+    "serving_size": "1份 (150g)",
+    "serving_calories": 305,
+    "description": "羊肉是冬季温补传统食材，富含铁和锌。羊肉火锅和烤羊肉串是常见吃法。脂肪含量较高，冬季适量食用有助于御寒。"
+  },
+  {
+    "id": "usda_ribs_040",
+    "name_en": "Pork Ribs",
+    "name_cn": "排骨",
+    "category": "肉类",
+    "subcategory": "畜肉",
+    "nutrition_per_100g": {
+      "calories_kcal": 264,
+      "protein_g": 16.0,
+      "carbs_g": 0,
+      "fat_g": 21.5,
+      "fiber_g": 0,
+      "water_g": 60.0,
+      "sugar_g": 0
+    },
+    "serving_size": "1份 (200g)",
+    "serving_calories": 528,
+    "description": "排骨脂肪含量较高，主要来自骨头周围的肥肉。红烧排骨加入糖和油后热量进一步增加。建议选择瘦肉较多的部位，或用清炖方式减少油脂摄入。"
+  }
+]

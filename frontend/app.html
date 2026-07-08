@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seven-tenths full - 我的记录</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="app-page">
+    <!-- 顶部导航栏 -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="nav-left">
+                <span class="logo">🍃</span>
+                <h1>Seven-tenths full</h1>
+            </div>
+            <div class="nav-right">
+                <span id="userDisplay" class="user-name"></span>
+                <button class="btn btn-secondary btn-sm" onclick="handleLogout()">退出</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Tab 导航栏 -->
+    <div class="tab-navigation">
+        <div class="tab-nav-content">
+            <a href="dashboard.html" class="tab-link">
+
+                <span class="tab-text">总览</span>
+            </a>
+            <a href="app.html" class="tab-link active">
+
+                <span class="tab-text">我的饮食</span>
+            </a>
+            <a href="history.html" class="tab-link">
+
+                <span class="tab-text">历史记录</span>
+            </a>
+            <a href="exercise.html" class="tab-link">
+
+                <span class="tab-text">今日运动</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="app-container">
+        <!-- 今日卡路里总览 -->
+        <div class="stats-card">
+            <h2>今日摄入</h2>
+
+            <!-- 圆形进度环容器 -->
+            <div class="circular-progress-container">
+                <!-- SVG圆环 -->
+                <svg class="progress-ring" viewBox="0 0 200 200">
+                    <!-- 底色圆环 -->
+                    <circle class="progress-ring-track" cx="100" cy="100" r="85" />
+                    <!-- 进度圆环 -->
+                    <circle id="progressRingCircle" class="progress-ring-fill" cx="100" cy="100" r="85" />
+                </svg>
+
+                <!-- 中心内容 -->
+                <div class="progress-ring-content">
+                    <div class="calorie-display-center">
+                        <span id="totalCalories" class="calorie-number-center">0</span>
+                        <span class="calorie-unit-center">千卡</span>
+                    </div>
+                    <div class="goal-display-center">
+                        <span class="goal-label-center">目标：</span>
+                        <span id="goalValue" class="goal-value-center">2000</span>
+                        <span class="goal-unit-center">千卡</span>
+                        <button class="btn-edit-goal-center" onclick="showGoalEditor()" title="修改目标">✏️</button>
+                    </div>
+                    <!-- 目标编辑器 -->
+                    <div class="goal-editor-center" id="goalEditor" style="display: none;">
+                        <input type="number" id="goalInput" min="500" max="5000" step="100" />
+                        <div class="goal-editor-buttons">
+                            <button class="btn-save-goal-small" onclick="saveGoal()">保存</button>
+                            <button class="btn-cancel-goal-small" onclick="cancelGoalEdit()">取消</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 进度文本和百分比 -->
+            <div class="progress-info-bottom">
+                <span id="progressText" class="progress-text">还可以摄入 2000 千卡</span>
+                <span id="progressPercent" class="progress-percent">0%</span>
+            </div>
+
+            <p class="date-display" id="currentDate"></p>
+        </div>
+
+        <!-- 添加饮食记录表单 -->
+        <div class="add-food-card">
+            <h2>添加饮食记录</h2>
+
+            <form id="addFoodForm" onsubmit="handleAddFood(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="foodName">食物名称 </label>
+                        <input type="text" id="foodName" placeholder="例如：苹果" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="calories">卡路里 (千卡) </label>
+                        <input type="number" id="calories" placeholder="例如：52" min="0" step="0.1" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="portion">分量</label>
+                        <input type="text" id="portion" placeholder="例如：100g" value="1份">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mealType">餐次</label>
+                        <select id="mealType">
+                            <option value="breakfast">早餐</option>
+                            <option value="lunch">午餐</option>
+                            <option value="dinner">晚餐</option>
+                            <option value="snack">加餐</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="foodDate">日期</label>
+                        <input type="date" id="foodDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="foodTime">时间</label>
+                        <input type="time" id="foodTime">
+                    </div>
+                </div>
+
+                <!-- 拍照识别区域 -->
+                <div class="photo-recognition-section">
+                    <div class="photo-btn-container">
+                        <button type="button" class="btn btn-camera-main" onclick="openPhotoSheet()" title="拍照识别">
+                            📸
+                        </button>
+                    </div>
+                    <p class="photo-hint-centered">不知道热量，用AI测测吧</p>
+                    <!-- 拍照（拉起系统相机） -->
+                    <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display: none;"
+                        onchange="handlePhotoSelect(event)">
+                    <!-- 从相册选取 -->
+                    <input type="file" id="albumInput" accept="image/*" style="display: none;"
+                        onchange="handlePhotoSelect(event)">
+                </div>
+
+                <!-- 拍照/相册 选择面板（Action Sheet） -->
+                <div id="photoSheetOverlay" class="photosheet-overlay" onclick="closePhotoSheet()">
+                    <div class="photosheet-panel" onclick="event.stopPropagation()">
+                        <div class="photosheet-handle"></div>
+                        <button type="button" class="photosheet-option" onclick="triggerCamera()">
+                            <span class="photosheet-icon">📷</span>
+                            <span class="photosheet-text">拍照</span>
+                        </button>
+                        <button type="button" class="photosheet-option" onclick="triggerAlbum()">
+                            <span class="photosheet-icon">🖼️</span>
+                            <span class="photosheet-text">从相册选择</span>
+                        </button>
+                        <button type="button" class="photosheet-cancel" onclick="closePhotoSheet()">
+                            取消
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 餐次选择面板（识别完成后弹出） -->
+                <div id="mealTypeSheetOverlay" class="photosheet-overlay">
+                    <div class="photosheet-panel" onclick="event.stopPropagation()">
+                        <div class="photosheet-handle"></div>
+                        <p class="photosheet-title">这顿饭属于哪一餐？</p>
+                        <div class="mealtype-grid">
+                            <button type="button" class="mealtype-option" onclick="selectMealType('breakfast')">
+                                <span class="mealtype-icon">🌅</span>
+                                <span class="mealtype-name">早餐</span>
+                                <span class="mealtype-time">6:00–10:00</span>
+                            </button>
+                            <button type="button" class="mealtype-option" onclick="selectMealType('lunch')">
+                                <span class="mealtype-icon">🌞</span>
+                                <span class="mealtype-name">午餐</span>
+                                <span class="mealtype-time">10:00–14:00</span>
+                            </button>
+                            <button type="button" class="mealtype-option" onclick="selectMealType('dinner')">
+                                <span class="mealtype-icon">🌙</span>
+                                <span class="mealtype-name">晚餐</span>
+                                <span class="mealtype-time">17:00–21:00</span>
+                            </button>
+                            <button type="button" class="mealtype-option" onclick="selectMealType('snack')">
+                                <span class="mealtype-icon">🍎</span>
+                                <span class="mealtype-name">加餐</span>
+                                <span class="mealtype-time">其他时间</span>
+                            </button>
+                        </div>
+                        <button type="button" class="photosheet-cancel" onclick="closeMealTypeSheet()">
+                            取消
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 图片预览区 -->
+                <div id="photoPreviewContainer" class="photo-preview-container" style="display: none;">
+                    <div class="photo-preview-wrapper">
+                        <img id="photoPreview" class="photo-preview-image" alt="食物照片">
+                        <button type="button" class="photo-remove-btn" onclick="removePhoto()">
+                            ✕
+                        </button>
+                    </div>
+                    <!-- 加载状态 -->
+                    <div id="photoLoadingStatus" class="photo-loading" style="display: none;">
+                        <div class="loading-spinner"></div>
+                        <p class="loading-text">正在分析...</p>
+                    </div>
+                    <!-- 识别结果 -->
+                    <div id="recognitionResult" class="recognition-result" style="display: none;">
+                        <div class="result-header">
+                            <span class="result-label">识别到：</span>
+                            <span id="recognizedFood" class="result-value"></span>
+                            <span id="recognizedCategory" class="result-category-badge"></span>
+                        </div>
+                        <div class="result-detail-row">
+                            <div class="result-detail-item">
+                                <span class="result-detail-label">热量</span>
+                                <span id="recognizedCalories" class="result-detail-value"></span>
+                            </div>
+                            <div class="result-detail-item">
+                                <span class="result-detail-label">置信度</span>
+                                <span id="recognizedConfidence" class="result-detail-value"></span>
+                            </div>
+                        </div>
+                        <div class="result-actions">
+                            <button type="button" class="btn btn-primary" onclick="savePendingMeal()">
+                                一键保存
+                            </button>
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="continueAdding()">
+                                + 继续添加
+                            </button>
+                            <button type="button" class="btn btn-text btn-sm" onclick="cancelPendingMeal()">
+                                放弃
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 批量确认区（待确认列表） -->
+                <div id="pendingSummary" class="pending-summary" style="display: none;">
+                    <div class="pending-summary-header">
+                        <span class="pending-title">📋 待确认列表</span>
+                        <span class="pending-stats">
+                            <span id="pendingCount">0</span> 道菜 · 共
+                            <strong id="pendingTotalCal">0</strong> 千卡
+                        </span>
+                    </div>
+                    <div id="pendingItemList" class="pending-item-list"></div>
+                    <div class="pending-summary-footer">
+                        <span id="pendingTotalMacros" class="pending-macros">P:0g C:0g F:0g</span>
+                        <button type="button" class="btn btn-primary" onclick="savePendingMeal()">
+                            一键保存 · <strong id="pendingSaveCount">0</strong> 道菜
+                        </button>
+                    </div>
+                </div>
+        </div>
+
+        <div id="addFoodError" class="error-message"></div>
+        <div id="addFoodSuccess" class="success-message"></div>
+
+        <button type="submit" class="btn btn-primary">
+            保存记录
+        </button>
+        </form>
+    </div>
+
+    <!-- 饮食记录列表 -->
+    <div class="food-list-card">
+        <h2>今日记录</h2>
+        <div id="foodList" class="food-list">
+            <!-- 记录将通过 JavaScript 动态添加 -->
+        </div>
+    </div>
+
+    <!-- 7天摄入趋势图表 -->
+    <div class="chart-card">
+        <h2>最近 7 天的摄入</h2>
+        <div class="chart-container">
+            <canvas id="calorieChart"></canvas>
+        </div>
+    </div>
+    </div>
+
+    <!-- 引入 Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- 环境配置：常规脚本（设置 window.APP_CONFIG），       -->
+    <!-- 在所有 ES Module 之前加载                            -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <script src="js/env-config.js"></script>
+
+    <!-- ES Module 业务脚本 -->
+    <script type="module" src="js/database.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/image-preprocessor.js"></script>
+    <script type="module" src="js/mockData.js"></script>
+    <script type="module" src="js/api-client.js"></script>
+    <script type="module" src="js/app.js"></script>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-signature">
+                有任何问题请联系我：<a href="mailto:1920455284@qq.com">1920455284@qq.com </a>
+            </p>
+            <p>Designed by Jessie</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

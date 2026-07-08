@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seven-tenths full登录注册</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div class="container">
+    <!-- 背景装饰 -->
+    <div class="background-decoration">
+      <div class="circle circle-1"></div>
+      <div class="circle circle-2"></div>
+      <div class="circle circle-3"></div>
+    </div>
+
+    <!-- 主卡片 -->
+    <div class="auth-card">
+      <!-- Logo 和标题 -->
+      <div class="auth-header">
+        <div class="logo">🍃</div>
+        <h1>Seven-tenths full</h1>
+        <p class="subtitle">记得要吃七分饱</p>
+      </div>
+
+      <!-- 登录表单 -->
+      <div id="loginForm" class="auth-form active">
+        <h2>登录</h2>
+
+        <div class="form-group">
+          <label for="loginUsername">用户名</label>
+          <input type="text" id="loginUsername" placeholder="请输入用户名" autocomplete="username">
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">密码</label>
+          <input type="password" id="loginPassword" placeholder="请输入密码" autocomplete="current-password">
+        </div>
+
+        <div id="loginError" class="error-message"></div>
+
+        <button type="button" class="btn btn-primary" onclick="handleLogin()">
+          登录
+        </button>
+
+        <p class="switch-form">
+          还没有账号？
+          <a href="#" onclick="switchToRegister(); return false;">立即注册</a>
+        </p>
+      </div>
+
+      <!-- 注册表单 -->
+      <div id="registerForm" class="auth-form">
+        <h2>注册</h2>
+
+        <div class="form-group">
+          <label for="registerUsername">用户名</label>
+          <input type="text" id="registerUsername" placeholder="至少3个字符" autocomplete="username">
+        </div>
+
+        <div class="form-group">
+          <label for="registerPassword">密码</label>
+          <input type="password" id="registerPassword" placeholder="至少6个字符" autocomplete="new-password">
+        </div>
+
+        <div class="form-group">
+          <label for="registerConfirmPassword">确认密码</label>
+          <input type="password" id="registerConfirmPassword" placeholder="请再次输入密码" autocomplete="new-password">
+        </div>
+
+        <div id="registerError" class="error-message"></div>
+
+        <button type="button" class="btn btn-primary" onclick="handleRegister()">
+          注册
+        </button>
+
+        <p class="switch-form">
+          已有账号？
+          <a href="#" onclick="switchToLogin(); return false;">立即登录</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 引入 JavaScript 文件 -->
+  <script type="module" src="js/database.js"></script>
+  <script type="module" src="js/auth.js"></script>
+  <script type="module">
+    import { auth } from './js/auth.js';
+
+    // 检查是否已登录
+    window.addEventListener('DOMContentLoaded', () => {
+      if (auth.isLoggedIn()) {
+        window.location.href = 'app.html';
+      }
+    });
+
+    // 切换到注册表单
+    function switchToRegister() {
+      document.getElementById('loginForm').classList.remove('active');
+      document.getElementById('registerForm').classList.add('active');
+      clearErrors();
+    }
+
+    // 切换到登录表单
+    function switchToLogin() {
+      document.getElementById('registerForm').classList.remove('active');
+      document.getElementById('loginForm').classList.add('active');
+      clearErrors();
+    }
+
+    // 清除错误信息
+    function clearErrors() {
+      document.getElementById('loginError').textContent = '';
+      document.getElementById('registerError').textContent = '';
+    }
+
+    // 处理登录
+    function handleLogin() {
+      const username = document.getElementById('loginUsername').value.trim();
+      const password = document.getElementById('loginPassword').value;
+
+      const result = auth.login(username, password);
+
+      if (result.success) {
+        window.location.href = 'dashboard.html';
+      } else {
+        document.getElementById('loginError').textContent = result.message;
+      }
+    }
+
+    // 处理注册
+    function handleRegister() {
+      const username = document.getElementById('registerUsername').value.trim();
+      const password = document.getElementById('registerPassword').value;
+      const confirmPassword = document.getElementById('registerConfirmPassword').value;
+
+      const result = auth.register(username, password, confirmPassword);
+
+      if (result.success) {
+        window.location.href = 'dashboard.html';
+      } else {
+        document.getElementById('registerError').textContent = result.message;
+      }
+    }
+
+    // 支持回车键登录/注册
+    document.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        const loginFormActive = document.getElementById('loginForm').classList.contains('active');
+        if (loginFormActive) {
+          handleLogin();
+        } else {
+          handleRegister();
+        }
+      }
+    });
+
+    // ES Module → window 桥接（供 HTML inline onclick 使用）
+    window.switchToRegister = switchToRegister;
+    window.switchToLogin = switchToLogin;
+    window.handleLogin = handleLogin;
+    window.handleRegister = handleRegister;
+    window.auth = auth;
+  </script>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p class="footer-signature">
+        有任何问题请联系我：<a href="mailto:1920455284@qq.com">1920455284@qq.com </a>
+      </p>
+      <p>Designed by Jessie</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>

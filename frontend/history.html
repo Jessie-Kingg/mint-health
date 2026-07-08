@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seven-tenths full - 饮食历史</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="app-page">
+    <!-- 顶部导航栏 -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="nav-left">
+                <a href="app.html" class="nav-back-btn">← 返回</a>
+                <span class="logo">🍃</span>
+                <h1>饮食历史</h1>
+            </div>
+            <div class="nav-right">
+                <span id="userDisplay" class="user-name"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <div class="app-container">
+        <!-- 统计摘要 -->
+        <div class="history-summary">
+            <div class="summary-stat">
+                <span class="summary-stat-value" id="statTotalRecords">0</span>
+                <span class="summary-stat-label">总记录</span>
+            </div>
+            <div class="summary-stat">
+                <span class="summary-stat-value" id="statAvgCalories">0</span>
+                <span class="summary-stat-label">日均/千卡</span>
+            </div>
+            <div class="summary-stat">
+                <span class="summary-stat-value" id="statTotalDays">0</span>
+                <span class="summary-stat-label">记录天数</span>
+            </div>
+        </div>
+
+        <!-- 空状态 -->
+        <div id="historyEmpty" class="history-empty" style="display: none;">
+            <div class="empty-icon">📋</div>
+            <p class="empty-title">暂无饮食记录</p>
+            <p class="empty-desc">拍照识别食物后会自动保存到这里</p>
+            <a href="app.html" class="btn btn-primary">去添加记录</a>
+        </div>
+
+        <!-- 历史记录列表 -->
+        <div id="historyList" class="history-list"></div>
+    </div>
+
+    <!-- 引入 JavaScript -->
+    <script src="js/env-config.js"></script>
+    <script type="module" src="js/database.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/history.js"></script>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-signature">
+                有任何问题请联系我：<a href="mailto:1920455284@qq.com">1920455284@qq.com</a>
+            </p>
+            <p>Designed by Jessie</p>
+        </div>
+    </footer>
+</body>
+
+</html>
