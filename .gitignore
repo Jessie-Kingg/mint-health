@@ -1,3 +1,9 @@
+# 忽略data文件夹
+data/
+
+
+
+
 # ===== Python =====
 __pycache__/
 *.py[cod]
